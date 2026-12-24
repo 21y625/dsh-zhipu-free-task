@@ -1,0 +1,60 @@
+{
+  "name": "dsh-zhipu-free-task",
+  "version": "1.2.0",
+  "type": "module",
+  "description": "Saves main-model tokens: delegates self-contained, low-risk text tasks to Zhipu's free GLM models through zhipu_free_task, with fallbacks, inputFile support, and a global auto-delegation switch.",
+  "license": "MIT",
+  "author": "21y625",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/21y625/21y625.github.io.git",
+    "directory": "packages/dsh-zhipu-free-task"
+  },
+  "homepage": "https://github.com/21y625/21y625.github.io/tree/main/packages/dsh-zhipu-free-task#readme",
+  "bugs": {
+    "url": "https://github.com/21y625/21y625.github.io/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "zhipu",
+    "glm",
+    "cost-saving"
+  ],
+  "scripts": {
+    "test": "node test/plugin.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg",
+    "LICENSE",
+    "test/plugin.test.mjs"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

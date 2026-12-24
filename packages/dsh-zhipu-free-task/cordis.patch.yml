@@ -1,0 +1,14 @@
+- insert:
+    - id: zhipu-free-task
+      name: dsh-zhipu-free-task
+      config:
+        model: glm-4.7-flash
+        fallbackModels:
+          - glm-4-flash
+        endpoint: https://open.bigmodel.cn/api/paas/v4/chat/completions
+        apiKeyEnv: ZHIPU_API_KEY
+        maxOutputTokens: 2048
+        temperature: 0.6
+        enableThinking: false
+        timeoutMs: 120000
+        maxInputChars: 120000

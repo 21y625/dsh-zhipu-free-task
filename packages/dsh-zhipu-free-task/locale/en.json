@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Zhipu free tasks",
+    "description": "Adds the zhipu_free_task tool: sends one self-contained, low-risk text task to Zhipu's free glm-4.7-flash API and returns the answer and token usage. If glm-4.7-flash is overloaded it automatically falls back to the free glm-4-flash model. Use it for drafting a short passage, summarizing or extracting from supplied text, translating, classifying, or simple rewriting. The worker has no tools or internet access and cannot see this conversation. After installing, open http://127.0.0.1:7268/zhipu-free/setup in a browser (use your actual DSH port if different) to save a Zhipu BigModel API key (credential reference ZHIPU_API_KEY), then ask the assistant to delegate simple work to it. A global switch labeled 智谱自动分配 at the bottom of the left sidebar (the account area) applies to all sessions and makes the assistant automatically delegate suitable simple subtasks. The models are rate-limited and the reply is an unverified draft; never send secrets. Turning the plugin off removes the tool, its setup page, and the switch."
+  }
+}
