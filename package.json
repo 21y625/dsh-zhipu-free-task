@@ -7,12 +7,11 @@
   "author": "21y625",
   "repository": {
     "type": "git",
-    "url": "https://github.com/21y625/21y625.github.io.git",
-    "directory": "packages/dsh-zhipu-free-task"
+    "url": "https://github.com/21y625/dsh-zhipu-free-task.git"
   },
-  "homepage": "https://github.com/21y625/21y625.github.io/tree/main/packages/dsh-zhipu-free-task#readme",
+  "homepage": "https://github.com/21y625/dsh-zhipu-free-task#readme",
   "bugs": {
-    "url": "https://github.com/21y625/21y625.github.io/issues"
+    "url": "https://github.com/21y625/dsh-zhipu-free-task/issues"
   },
   "keywords": [
     "dsh",
