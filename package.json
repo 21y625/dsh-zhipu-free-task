@@ -38,6 +38,7 @@
     "README.md",
     "icon.svg",
     "LICENSE",
+    "docs/feature.png",
     "test/plugin.test.mjs"
   ],
   "engines": {

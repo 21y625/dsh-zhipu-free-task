@@ -1,12 +1,37 @@
 # 智谱免费任务 · 给主模型省钱的 DSH 插件
 
-> **这个插件的用途就是省钱：** 把适合的简单文字任务交给智谱的免费模型，减少主模型的 token 消耗和 API 费用。主模型仍负责拆解、核验和最终交付。
+[![GitHub stars](https://img.shields.io/github/stars/21y625/dsh-zhipu-free-task?style=social)](https://github.com/21y625/dsh-zhipu-free-task/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![DSH](https://img.shields.io/badge/DSH-%5E0.3.0--rc.5-blue)](package.json)
+[![Listed on awesome-dsh-plugin](https://img.shields.io/badge/awesome--dsh--plugin-listed-2ea44f.svg)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 
-`dsh-zhipu-free-task` 给 DeepSeek Harness 增加 `zhipu_free_task` 工具：主助手把一条独立、低风险的文字任务发给智谱开放平台（BigModel.cn）免费的 `glm-4.7-flash`，拿回一份可供自己核验的草稿。`glm-4.7-flash` 访问量过大时，会自动回退到同样免费的 `glm-4-flash`。
+> **这个插件的用途就是省钱：** 把适合的简单文字任务交给智谱的免费模型，减少主模型的 token 消耗和 API 费用。主模型仍负责拆解、核验和最终交付。
+>
+> **English:** Save main-model tokens by delegating small, self-contained text tasks to Zhipu's free GLM models through the `zhipu_free_task` tool — with a global auto-delegation switch.
+
+![智谱自动分配开关与三步流程](docs/feature.png)
+
+## 30 秒上手
+
+1. 在 DSH 的 **插件市场** 搜索 `智谱免费任务`（`dsh-zhipu-free-task`），安装并启用。
+2. 用浏览器打开 `http://127.0.0.1:7268/zhipu-free/setup`，粘贴智谱开放平台（BigModel.cn）的 API Key 并保存。端口不同时，以工具错误里给出的地址为准。
+3. 对助手说：“**用智谱免费模型把下面这段文字压缩成三条要点：……**”；或者打开左下角的 **智谱自动分配** 开关，让主模型自己把简单子任务交给它。
+
+如果它帮你省了 token，欢迎 **[点这里给项目点一个 Star ⭐](https://github.com/21y625/dsh-zhipu-free-task/stargazers)**，也欢迎提 bug 或使用建议。
+
+一次实际调用：
+
+```text
+task：只回复这一句话，不要添加其他内容：智谱免费任务接入成功。
+返回：智谱免费任务接入成功。
+[Zhipu glm-4-flash · input 106 / output 9 tokens · finish_reason=stop · unverified draft, verify before use]
+```
 
 ## 为什么能省钱
 
 主模型的输入、推理和输出都要计费。把整条任务交给主模型，它会自己承担全部生成和推理；用这个插件，主模型只发一段任务说明和必要材料，实际草稿由智谱免费模型生成，主模型只保留少量拆解、核验和收尾工作。
+
+`dsh-zhipu-free-task` 给 DeepSeek Harness 增加 `zhipu_free_task` 工具：主助手把一条独立、低风险的文字任务发给智谱开放平台（BigModel.cn）免费的 `glm-4.7-flash`，拿回一份可供自己核验的草稿。`glm-4.7-flash` 访问量过大时，会自动回退到同样免费的 `glm-4-flash`。
 
 **适合外包的情况：**
 
@@ -27,22 +52,15 @@
 - 用插件：主模型输入 2,051、缓存读 31,872、输出 31,063 token，粗算约 **¥0.127**；智谱免费侧 423 输入 + 108 输出 token；主模型费用约省 **22%**（约 ¥0.036）。
 - 但总 token 多了约 14%，而且智谱初稿只有 107 个汉字、写了给定事实之外的表述，主模型核验后自己重写了文案（上面的费用已包含核验和重写）。**想真正省钱，这个任务还不够稳；长材料类任务优先用 `inputFile`，由插件直接读文件，不要主模型再复制一遍。**
 
-## 安装
-
-在 DSH 的插件市场安装 `智谱免费任务`（dsh-zhipu-free-task）。市场收录和源码链接以仓库为准：
-
-- 源码：<https://github.com/21y625/dsh-zhipu-free-task>
-- 本插件也已在本地 desktop profile 中安装并测试。
-
-安装并启用后，按下面配置 API Key。
-
 ## 配置 API Key
 
-在浏览器打开 `http://127.0.0.1:7268/zhipu-free/setup`（DSH 的端口可能不同，以工具错误里给出的地址为准）。这个设置页只在本机回环地址开放，**不需要 DSH 登录**，所以从 Desktop 界面点链接或在普通浏览器里粘贴地址都可以打开。
+插件安装并启用后，在浏览器打开 `http://127.0.0.1:7268/zhipu-free/setup`（DSH 的端口可能不同，以工具错误里给出的地址为准）。这个设置页只在本机回环地址开放，**不需要 DSH 登录**，所以从 Desktop 界面点链接或在普通浏览器里粘贴地址都可以打开。
 
 <http://127.0.0.1:7268/zhipu-free/setup>
 
 在智谱开放平台（<https://open.bigmodel.cn/>）的控制台创建 API Key，粘贴到设置页保存。密钥保存在本机 DSH 凭据存储的 `ZHIPU_API_KEY` 引用中，不进入会话记录或插件配置。设置页可以查看“是否已配置”，也可以清除保存的密钥。保存后不需要重启。
+
+为支持无需 DSH 登录的本机设置页，插件注册了 `auth: 'anonymous'` 的本地 HTTP 路由 `/zhipu-free/setup` 和 `/zhipu-free/auto`。它们只接受回环地址、同源 Host/Origin 的请求，写入只接受 JSON；页面不会返回已保存密钥的值。只在同一台机器上使用。
 
 ## 使用
 
@@ -111,6 +129,7 @@
 - `cordis.patch.yml`：安装时插入的配置行。
 - `locale/en.json`、`locale/zh.json`：插件管理器的标题和说明。
 - `icon.svg`：插件图标。
+- `docs/feature.png`：README 首屏功能图。
 - `test/plugin.test.mjs`：单元测试（12 项）。
 - `LICENSE`：MIT 许可证。
 
